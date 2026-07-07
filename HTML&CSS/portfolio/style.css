@@ -1,0 +1,150 @@
+html{
+  scroll-behavior: smooth;
+}
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  
+  background: #f5f0eb;
+  min-height: 100vh;
+}
+nav {
+  display: flex;
+    flex-direction:column;
+    justify-content: flex-end;
+    align-items: center;
+    font-family: var(--tenor-sans);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: rgba(5, 5, 5, 0.6);
+    backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 1px 0 rgba(201, 165, 90, 0.06), 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s ease;
+    height:10%
+    /* no background, blends with page */
+}
+
+.nav-links {
+  display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100%;
+    list-style-type: none;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    gap:60px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: opacity 0.2s;
+  
+}
+
+.nav-links a:hover {
+  opacity: 0.5;
+}
+
+/* Contact gets a subtle border like in the photo */
+.nav-links li:last-child a {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+/*-----HOME-------*/
+.home-section {
+  background: radial-gradient(ellipse at center, #6b0f1a 0%, #2a0a0e 40%, #000000 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.home-text {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 94px;
+  font-weight: 100;
+  font-family: 'Raleway', sans-serif;  /* thin font for "welcome to my" */
+  text-align: center;
+  line-height: 1.2;
+  letter-spacing: 4px;
+}
+
+.home-text span {
+  font-family:"Monsieur La Doulaise", serif;
+  font-style: italic;
+  font-weight: 100;  /* 300 looks thinner in serif fonts */
+  font-size: 11rem;   /* slightly bigger like in the photo */
+  display: block;
+}
+/*-------ABOUT------*/
+.about-wrap {
+  background: #0d0d0d;
+  color: #c9c9c9;
+  font-family: sans-serif;
+  padding: 15rem 15rem;
+  min-height: 980px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 900px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.about-photo {
+  width: 700px;
+  height: 740px;
+  background: #1f1f1f;
+  border: 0.5px solid #333;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-title {
+  font-size: 72px;
+  font-weight: 400;
+  color: #e8e8e8;
+  letter-spacing: 0.05em;
+  margin: 0 0 1rem 0;
+  font-style: italic;
+  font-family: 'Raleway', sans-serif;
+  margin-bottom: 5rem;
+}
+.about-title span{
+  font-family: "Monsieur La Doulaise", serif;
+}
+.about-content p {
+  font-size: 22px;
+  line-height: 1.8;
+  color: #aaa;
+  margin: 0 0 1rem 0;
+}
+
+.about-content p:last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,24 @@
+body{
+    background:linear-gradient(rgba(66, 9, 133, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXJ0fGVufDB8fDB8fHww&w=1000&q=80');
+    background-size: cover;
+    background-repeat: no-repeat;
+    text-align: center;
+    font-family: Arial, sans-serif;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+.overlay {
+    background-color: rgba(255, 255, 255, 0.5);
+    display: inline-block;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+h1,h2 {
+    color: rgba(111, 26, 128, 0.5);
+}

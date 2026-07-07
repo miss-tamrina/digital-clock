@@ -1,0 +1,54 @@
+body{
+    background-image: url("coffee.jpg");
+    background-size: cover;
+    font-family:Arial, Helvetica, sans-serif;
+    text-align: center;
+
+}
+h1{
+    font-size: 50px;
+}
+h2{
+    font-size:30px
+}
+.established{
+    font-style:italic;
+    text-align:center
+}
+h1, h2 {
+    font-family: 'Impact', serif;
+    text-align: center;
+}
+.menu{
+    background-color: rgba(255, 255, 255, 0.8);
+    width: 40%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+.item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+}
+.item p{
+    display: block;
+    margin: 0;
+    font-size: 18px;
+}
+.flavor, .food{
+    text-align: left;
+    flex: 1;
+}
+.price{
+    text-align: right;
+    min-width: 60px;
+}
+address{
+    font-style: normal;
+    text-align: center;
+    margin-top: 20px;
+}

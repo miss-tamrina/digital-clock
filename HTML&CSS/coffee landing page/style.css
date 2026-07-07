@@ -1,0 +1,453 @@
+/* ==========================================================================
+   1. VARIABLES & RESET
+   ========================================================================== */
+:root {
+    --bg-color: #af632c;        /* Warm medium brown */
+    --footer-bg: #2d1916;       /* Deep dark brown */
+    --text-light: #ffffff;
+    --text-muted: #e2d4c9;
+    --card-bg-blur: rgba(255, 255, 255, 0.15);
+    --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth; /* Smooth scrolling for single-page links */
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   2. NAVIGATION BAR
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items:flex-end;
+    padding: 20px 5%;
+    background-color: transparent;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.logo h2{
+    font-size: 1.5rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-family: 'Playfair Display', serif;
+    
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: opacity 0.3s;
+    color:#000
+}
+
+.nav-links a:hover {
+    opacity: 0.7;
+}
+
+.search-icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    color:#000;
+}
+.dark-mode {
+    background-color: #000;
+    color:#f3f1ecf3
+   
+}
+#dark-mode-btn{
+    color: #af632c;
+    background-color: #000;
+    
+}
+.dark-mode h2 {
+    color: white;
+}
+
+.dark-mode p {
+    color: white;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero {
+    height: 60vh;
+    background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), 
+                url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1200') no-repeat center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 80px; /* Offset for absolute header */
+}
+
+.hero-content {
+    color: var(--text-light);
+}
+
+.hero-subtitle {
+    font-size: 1.9rem;
+    letter-spacing: 6px;
+    margin-bottom: 5px;
+    color: black;
+}
+
+.hero-title {
+    font-size: 4rem;
+    letter-spacing: 12px;
+    font-weight: 300;
+    margin-bottom: 20px;
+    color: black;
+    font-family:Playfair Display, serif; 
+}
+
+.btn-shop {
+    display: inline-block;
+    padding: 10px 30px;
+    border: 1px solid var(--text-light);
+    color: var(--text-light);
+    text-decoration: none;
+    border-radius: 25px;
+    background-color: rgba(126, 60, 7, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-shop:hover {
+    background-color: var(--text-light);
+    color: #000;
+}
+
+/* ==========================================================================
+   4. LAYOUT CONTAINER & TITLES
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin: 0 auto;
+    
+}
+
+.menu-section1 {
+    margin-bottom: 70px;
+    text-align: center;
+    margin-left: 0;
+    /* make this section full-bleed so large cards can span the viewport */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 0 12px; /* reduced padding so cards can fit */
+    box-sizing: border-box;
+}
+
+.menu-section {
+    margin-bottom: 40px;
+    text-align: center;
+    margin-right: 0;
+    /* make this section full-bleed like TOP CATEGORIES */
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding: 0 12px; /* match categories padding so content aligns */
+    box-sizing: border-box;
+}
+
+.section-title {
+    font-size:1.6rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    font-weight: 560;
+    margin-bottom:5px;
+    color: black;
+    margin-top:120px;
+    font-family:'Playfair Display', serif;
+}
+
+.section-subtitle {
+    font-size:1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 90px;
+    letter-spacing: 1px;
+    color: black;
+    font-weight: 490;
+    font-family: Playfair Display', serif;
+}
+
+/* ==========================================================================
+   5. COFFEE CATEGORIES (GRID)
+   ========================================================================== */
+.category-grid {
+    display: flex;
+    gap: 16px; /* smaller gap so six items can fit */
+    width: calc(100vw - 24px); /* span full viewport minus section padding */
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: nowrap; /* keep them on one row */
+    overflow-x: hidden; /* hide horizontal scroll once all fit */
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 0;
+}
+
+.category-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    height: 350px; /* slightly reduced to allow fitting */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    flex: 0 0 calc((100% - 80px) / 6); /* each card takes 1/6 minus gaps (5*16=80px) */
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    backdrop-filter: blur(9px); /* Glassmorphism accent from design */
+    font-size: 1.25rem;
+    font-weight: 30;
+    border-radius: 18px;
+    letter-spacing: 2px;
+    font-family:Playfair Display', serif;
+}
+
+/* ==========================================================================
+   6. MILK SHAKE CARDS (GRID WITH ABSOLUTE POSITIONING)
+   ========================================================================== */
+.shake-grid {
+    display: flex;
+    gap: 12px; /* smaller gap to help all cards fit */
+    width: calc(100vw - 24px); /* span full viewport minus section padding */
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: nowrap; /* keep milkshakes on one row */
+    overflow-x: hidden; /* hide horizontal scroll once sized to fit */
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 0;
+   
+}
+
+.shake-card {
+    position: relative;
+    background-color: rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    height: 450px; /* match category card height */
+    flex: 0 0 calc((100% - 40px) / 5);
+    font-size: 1.15rem; /* evenly divide full width among 5 shakes (4 gaps of 16px = 64px) */
+}
+
+.shake-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Likes Badge on top left of image */
+.badge-like {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #333;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 5;
+}
+
+.shake-overlay {
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(10px); /* Glassmorphism accent from design */
+    -webkit-backdrop-filter: blur(10px);
+    flex-grow: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position:absolute;
+    bottom:0;
+    left:0;
+    width:100%;
+    border-radius: 18px;
+    
+}
+
+.shake-info h3 {
+    font-size: 0.5rem;
+    font-weight: 100;
+    margin-bottom: 15px;
+    font-family: Playfair Display', serif;
+}
+
+
+.shake-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-size: 1.25rem;
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--text-muted);
+}
+
+.btn-buy {
+    background-color: #f5f5f5;
+    color: #333;
+    border: none;
+    padding: 6px 15px;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.btn-buy:hover {
+    background-color: #e0e0e0;
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.footer {
+    background-color: var(--footer-bg);
+    padding: 40px 5% 60px 5%;
+}
+
+.footer-divider {
+    border: 0;
+    height: 4px;
+    background-color:white;
+    margin-bottom: 40px;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-col ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.footer-col ul li a:hover {
+    color: var(--text-light);
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: var(--text-light);
+    font-size: 1.3rem;
+    transition: transform 0.2s;
+}
+
+.social-icons a:hover {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* On medium screens switch to wrapping rows for readability */
+    .category-grid {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .category-grid .category-card,
+    .shake-grid {
+        order: initial;
+        width: 45%;
+        height: auto;
+    }
+    .shake-grid, .footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        gap: 15px;
+    }
+    .category-grid, .shake-grid, .footer-columns {
+        grid-template-columns: 1fr;
+    }
+    .category-grid {
+        flex-wrap: wrap;
+    }
+    .category-grid .category-card {
+        width: 100%;
+        height: auto;
+    }
+    .hero-title {
+        font-size: 2.5rem;
+    }
+}

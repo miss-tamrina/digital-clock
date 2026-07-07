@@ -1,0 +1,440 @@
+/* ==========================================================================
+   1. RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #cea6c4;
+    color: #1a1a1a;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: opacity 0.2s ease;
+}
+
+a:hover {
+    opacity: 0.7;
+}
+
+/* Typography Utilities */
+.section-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+    margin-bottom: 3rem;
+    text-transform: uppercase; /* Matches the image style */
+}
+
+.section-subtitle {
+    display: block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: #767676;
+    text-align: center;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+}
+
+.italic-serif {
+    font-family: Georgia, serif;
+    font-style: italic;
+    text-transform: none;
+    color: #8a3333; /* Soft accent color for "Shade" */
+}
+
+/* Button Utilities */
+.center-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.75rem 4rem;
+    border-radius: 2px;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #1d1c1c;
+    color: #f7f3f3;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #c97f7f;
+    opacity: 1;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #000000;
+    border: 1px solid #000000;
+}
+
+.btn-outline:hover {
+    background-color: #000000;
+    color: #ffffff;
+    opacity: 1;
+}
+
+.btn-text {
+    font-size: 0.85rem;
+    text-transform: capitalize;
+    border-bottom: 1px solid #1a1a1a;
+    border-radius: 0;
+    padding: 0 0 2px 0;
+}
+
+/* ==========================================================================
+   2. HEADER / NAVIGATION
+   ========================================================================== */
+.main-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    color: #ffffff; /* White text to contrast against dark hero banner background */
+}
+
+.main-header nav a {
+    margin: 0 1.5rem;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.main-header .logo h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+/* ==========================================================================
+   3. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    /* Replace with your actual hero image */
+    background: linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.08)), url('front.png') center/cover no-repeat;
+    background-color: #3d2323; /* Fallback dark tone matching the image */
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 5rem 6rem;
+}
+
+.hero-card {
+    background-color: transparent; /* Text sits directly on the image graphics */
+    color: #141010;
+    max-width: 500px;
+    font-family:Atlas Grotesk, Helvetica, Arial, sans-serif;
+   /* Elegant serif font for the hero text */
+}
+
+.hero-card h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+    text-transform: uppercase; /* Matches the image style */
+}
+
+.hero-card h3 {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    opacity: 1;
+}
+
+/* ==========================================================================
+   4. PRODUCT GRID SECTION
+   ========================================================================== */
+.products-section {
+    padding: 5rem 4rem;
+    background-color:#f7eded;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(220px, 1fr));
+    gap: 3rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    align-items: start;
+    justify-items: center;
+}
+
+.product-item {
+    text-align: center;
+    width: 100%;
+    max-width: 380px;
+    padding: 2rem 1.5rem;
+}
+
+.product-item img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin: 0 auto 2rem;
+    object-fit: contain;
+}
+
+.product-item h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    letter-spacing: 0.5px;
+}
+
+.product-item .price {
+    font-size: 0.85rem;
+    color: #0e0d0d;
+}
+
+/* ==========================================================================
+   5. SHADE FEATURE SECTION
+   ========================================================================== */
+.shade-feature-section {
+    padding: 10rem 2rem;
+    background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)), url('gloswatch.png') center/cover no-repeat;
+    background-color: #ffffff;
+    color: #ffffff;
+    position: relative;
+}
+
+.shade-feature-section .section-title {
+    color: #ffffff;
+}
+
+.feature-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.feature-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.swatch-img img {
+    display: none;
+}
+
+.feature-row:last-child {
+    border-bottom: none;
+}
+
+.swatch-img {
+    width: 60%; /* Left side has elongated fluid texture shots */
+}
+
+.lip-img {
+    width: 80px; /* Right side has circle cropped macro closeups */
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.lip-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   6. NEWSLETTER SECTION
+   ========================================================================== */
+.newsletter-section {
+    padding: 5rem 4rem;
+    background-color: #fcfcfc;
+}
+
+.newsletter-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.newsletter-image img {
+    width: 100%;
+    border-radius: 24px; /* Rounded card layout matching image */
+    object-fit: cover;
+}
+
+.newsletter-content h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+}
+
+.newsletter-form {
+    margin-bottom: 2rem;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 0.5rem;
+}
+
+.input-group input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    outline: none;
+}
+
+.input-group button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    padding-left: 0.5rem;
+}
+
+.newsletter-disclaimer {
+    font-size: 0.8rem;
+    color: #767676;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   7. FOOTER
+   ========================================================================== */
+.main-footer {
+    background-color: #f7eded; /* Pale blush pink background matching image */
+    padding: 4rem 6rem 2rem 6rem;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4rem;
+}
+
+.footer-brand h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 150px);
+    gap: 2rem;
+}
+
+.footer-column h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    color: #1a1a1a;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column ul li {
+    margin-bottom: 0.6rem;
+}
+
+.footer-column ul li a {
+    font-size: 0.85rem;
+    color: #555555;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    padding-top: 1.5rem;
+}
+
+.social-icons a {
+    margin-left: 1.2rem;
+    font-size: 1rem;
+    color: #1a1a1a;
+}
+
+
+/* ==========================================================================
+   8. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+    .main-header {
+        padding: 1.5rem 2rem;
+    }
+    .hero-section {
+        padding: 0 0 5rem 3rem;
+    }
+    .newsletter-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .main-footer {
+        padding: 4rem 2rem 2rem 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .main-header nav {
+        display: none; /* Simplifies mobile navigation layout */
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-top {
+        flex-direction: column;
+        gap: 3rem;
+    }
+    .footer-links-grid {
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+    }
+}
